@@ -2,7 +2,6 @@
 import './App.css'
 import { Route, Routes } from 'react-router-dom'
 import Home from './HOme/Home'
-import About from './Pages/About'
 import { Toaster } from "react-hot-toast";
 import WhatsApp from './Cooman/Whatsapp';
 import Footer from './Component/Footer';

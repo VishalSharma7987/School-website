@@ -1,3 +1,4 @@
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap');
 @import "tailwindcss";
 @tailwind base;
 @tailwind components;
@@ -7,8 +8,31 @@
 @font-face {
     font-family: font1;
     src: url(../public/Fonts/Lausanne-300.woff2);
+    font-weight: 300;
 }
 @font-face {
     font-family: font1;
     src: url(../public/Fonts/Lausanne-500.woff2);
+    font-weight: 400 800;
+}
+
+/* font1 = headings (Lausanne with Poppins fallback), font2 = body text (Nunito) */
+:root {
+    --font-heading: font1, 'Poppins', ui-sans-serif, system-ui, sans-serif;
+    --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+}
+
+body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+}
+
+/* make the existing font-[font2] classes resolve to Nunito */
+@font-face {
+    font-family: font2;
+    src: local('Arial');
+}
+.font-\[font2\] {
+    font-family: 'Nunito', ui-sans-serif, system-ui, sans-serif !important;
 }

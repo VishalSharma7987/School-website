@@ -28,9 +28,9 @@ const Gallary = () => {
 
   return (
     <section
-    id='gallary'
+    id='gallery'
       ref={galleryRef}
-      className="py-24 flex flex-col items-center px-6"
+      className="py-24 flex flex-col items-center px-6 scroll-mt-24"
     >
       {/* Heading */}
       <h2 className="text-3xl md:text-4xl font-[font1] text-center mb-3">
@@ -38,8 +38,8 @@ const Gallary = () => {
       </h2>
 
       <p className="text-base md:text-lg font-[font2] text-center max-w-3xl text-gray-700 mb-12">
-        Take a look at our classrooms, teaching sessions, and student activities
-        that create a positive and focused learning atmosphere.
+        Take a look at our classrooms, activities, and everyday school life —
+        a warm, joyful, and caring atmosphere where every child belongs.
       </p>
 
       {/* Gallery Grid */}

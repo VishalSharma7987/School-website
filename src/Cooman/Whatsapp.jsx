@@ -7,7 +7,7 @@ const WhatsApp = () => {
 
       {/* WhatsApp Button */}
       <a
-        href="https://wa.me/917987693324?text=Hello%20I%20want%20to%20join%20a%20demo%20class"
+        href="https://wa.me/919876543210?text=Hello%2C%20I%20would%20like%20to%20know%20about%20admissions%20at%20Ganga%20Valley%20Public%20School"
         target="_blank"
         rel="noopener noreferrer"
         className="group bg-green-500 hover:bg-green-600 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110"
@@ -17,7 +17,7 @@ const WhatsApp = () => {
 
       {/* Call Button */}
       <a
-        href="tel:+917987693324"
+        href="tel:+919876543210"
         className="group bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110"
       >
         <PhoneCall size={26} />

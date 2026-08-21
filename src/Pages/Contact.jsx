@@ -49,7 +49,7 @@ const Contact = () => {
       )
       .then(
         () => {
-          toast.success("Demo class request sent successfully!");
+          toast.success("Admission enquiry sent successfully!");
           form.reset();
         },
         (error) => {
@@ -68,11 +68,11 @@ const Contact = () => {
       <div className="bg-white rounded-3xl shadow-2xl w-full max-w-xl p-8 md:p-10">
 
         <h2 className="text-3xl md:text-4xl font-bold text-center text-gray-800">
-          Book a Free Demo Class
+          Admission Enquiry
         </h2>
 
         <p className="text-center text-gray-600 mt-4">
-          Interested in joining our coaching?
+          Interested in enrolling your child at Ganga Valley Public School?
           <br />
           <span className="font-medium">
             Fill the form below and our team will contact you shortly.
@@ -106,7 +106,7 @@ const Contact = () => {
           <input
             type="text"
             name="class"
-            placeholder="Class"
+            placeholder="Class Applying For (Nursery – Class 5)"
             required
             className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500"
           />
@@ -114,7 +114,7 @@ const Contact = () => {
           <input
             type="text"
             name="course"
-            placeholder="Course Interested"
+            placeholder="Parent / Guardian Name"
             required
             className="w-full px-4 py-3 rounded-xl border border-gray-300 focus:ring-2 focus:ring-indigo-500"
           />
@@ -131,7 +131,7 @@ const Contact = () => {
             type="submit"
             className="w-full py-3 rounded-xl bg-indigo-600 text-white font-semibold text-lg hover:bg-indigo-700 active:scale-95 transition-all"
           >
-            Book Free Demo
+            Submit Enquiry
           </button>
         </form>
       </div>
