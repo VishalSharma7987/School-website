@@ -47,7 +47,7 @@ const Navbar = () => {
     <nav
       className={`fixed top-0 left-0 w-full z-[999] transition-all duration-500 ${
         scrolled || menuOpen
-          ? "bg-white/80 backdrop-blur-xl shadow-md"
+          ? "bg-white/90 backdrop-blur-xl shadow-md"
           : "bg-gradient-to-b from-white/60 to-transparent"
       }`}
     >
@@ -63,31 +63,29 @@ const Navbar = () => {
             className="h-11 w-11 md:h-12 md:w-12 object-contain drop-shadow"
           />
           <div className="leading-tight">
-            <p className="font-[font1] font-bold text-gray-900 text-base md:text-lg whitespace-nowrap">
+            <p className="font-[font1] font-semibold text-ink text-base md:text-lg whitespace-nowrap">
               Ganga Valley
             </p>
-            <p className="font-[font2] text-[11px] md:text-xs tracking-[0.2em] uppercase text-indigo-700 whitespace-nowrap">
+            <p className="font-[font2] text-[11px] md:text-xs font-bold tracking-[0.2em] uppercase text-river whitespace-nowrap">
               Public School
             </p>
           </div>
         </div>
 
         {/* DESKTOP MENU */}
-        <ul className="hidden lg:flex items-center gap-6 xl:gap-8 font-[font1]">
+        <ul className="hidden lg:flex items-center gap-6 xl:gap-7 font-[font2] font-semibold text-[15px]">
           {navLinks.map((link) => (
             <li
               key={link.id}
               onClick={() => scrollToSection(link.id)}
               className={`relative cursor-pointer whitespace-nowrap py-1 transition-colors duration-300 ${
-                active === link.id
-                  ? "text-indigo-600 font-semibold"
-                  : "text-gray-800 hover:text-indigo-600"
+                active === link.id ? "text-river" : "text-ink hover:text-river"
               }`}
             >
               {link.label}
-              {/* animated underline */}
+              {/* active underline */}
               <span
-                className={`absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-gradient-to-r from-blue-500 to-purple-500 origin-left transition-transform duration-300 ${
+                className={`absolute left-0 -bottom-0.5 h-0.5 w-full rounded-full bg-marigold origin-left transition-transform duration-300 ${
                   active === link.id ? "scale-x-100" : "scale-x-0"
                 }`}
               />
@@ -98,7 +96,7 @@ const Navbar = () => {
         {/* DESKTOP BUTTON */}
         <button
           onClick={() => scrollToSection("contact")}
-          className="hidden lg:block shrink-0 bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-6 py-2.5 rounded-full font-semibold whitespace-nowrap shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-105 active:scale-95 transition-all duration-300"
+          className="hidden lg:inline-flex btn-primary !py-2.5 !px-6 whitespace-nowrap shrink-0"
         >
           Admissions
         </button>
@@ -108,7 +106,7 @@ const Navbar = () => {
           <button
             onClick={() => setMenuOpen(!menuOpen)}
             aria-label="Toggle menu"
-            className="p-2 rounded-xl bg-white/70 backdrop-blur shadow text-gray-800"
+            className="p-2 rounded-xl bg-white/80 backdrop-blur shadow text-ink"
           >
             {menuOpen ? <X size={26} /> : <Menu size={26} />}
           </button>
@@ -117,16 +115,16 @@ const Navbar = () => {
 
       {/* MOBILE MENU */}
       {menuOpen && (
-        <div className="lg:hidden bg-white/95 backdrop-blur-lg shadow-md absolute top-full left-0 w-full border-t border-gray-100">
-          <ul className="flex flex-col items-center gap-1 py-4 font-[font2]">
+        <div className="lg:hidden bg-white/95 backdrop-blur-lg shadow-md absolute top-full left-0 w-full border-t border-line">
+          <ul className="flex flex-col items-center gap-1 py-4 font-[font2] font-semibold">
             {navLinks.map((link) => (
               <li
                 key={link.id}
                 onClick={() => scrollToSection(link.id)}
                 className={`cursor-pointer w-full text-center py-2.5 transition-colors ${
                   active === link.id
-                    ? "text-indigo-600 font-semibold bg-indigo-50"
-                    : "text-gray-800 hover:text-indigo-600 hover:bg-gray-50"
+                    ? "text-river bg-sky-wash"
+                    : "text-ink hover:text-river"
                 }`}
               >
                 {link.label}
@@ -135,7 +133,7 @@ const Navbar = () => {
             <li className="pt-3 pb-1">
               <button
                 onClick={() => scrollToSection("contact")}
-                className="bg-gradient-to-r from-indigo-600 to-purple-600 text-white px-8 py-2.5 rounded-full font-semibold shadow-lg shadow-indigo-500/25"
+                className="btn-primary !py-2.5 !px-8"
               >
                 Admissions
               </button>

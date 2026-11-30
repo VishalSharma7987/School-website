@@ -1,33 +1,33 @@
 import React, { useEffect, useRef } from "react";
 import gsap from "gsap";
-
-
+import SectionTitle from "../Component/SectionTitle";
+import { IMAGES } from "../assets/images";
 
 const teachers = [
   {
     name: "Rahul Sir",
     subject: "Maths & EVS Teacher",
     desc: "10+ years of experience teaching young learners with patience and care",
-    img: "https://picsum.photos/300/300?1",
+    img: IMAGES.teachers[0],
   },
   {
     name: "Neha Ma’am",
     subject: "English Teacher",
     desc: "Makes learning joyful through stories, rhymes, and activities",
-    img: "https://picsum.photos/300/300?2",
+    img: IMAGES.teachers[1],
   },
   {
     name: "Amit Sir",
     subject: "Hindi & Art Teacher",
     desc: "Nurtures creativity and confidence in every child",
-    img: "https://picsum.photos/300/300?3",
+    img: IMAGES.teachers[2],
   },
 ];
 
 const students = [
-  { name: "Rohit", percent: "Class 5", img: "https://picsum.photos/300/400?11" },
-  { name: "Anjali", percent: "Class 4", img: "https://picsum.photos/300/400?12" },
-  { name: "Vikas", percent: "Class 3", img: "https://picsum.photos/300/400?13" },
+  { name: "Rohit", grade: "Class 5", img: IMAGES.students[0] },
+  { name: "Anjali", grade: "Class 4", img: IMAGES.students[1] },
+  { name: "Vikas", grade: "Class 3", img: IMAGES.students[2] },
 ];
 
 // repeat the short lists enough times that each row is always wider than the
@@ -58,24 +58,14 @@ const Testimonial = () => {
       teacherTween.current = gsap.fromTo(
         teacherRef.current,
         { x: 0 },
-        {
-          x: -teacherWidth,
-          duration: 25,
-          ease: "linear",
-          repeat: -1,
-        }
+        { x: -teacherWidth, duration: 30, ease: "linear", repeat: -1 }
       );
 
       // STUDENTS → RIGHT
       studentTween.current = gsap.fromTo(
         studentRef.current,
         { x: -studentWidth },
-        {
-          x: 0,
-          duration: 25,
-          ease: "linear",
-          repeat: -1,
-        }
+        { x: 0, duration: 30, ease: "linear", repeat: -1 }
       );
     };
 
@@ -89,11 +79,19 @@ const Testimonial = () => {
   }, []);
 
   return (
-    <section id='testimonial' className="py-16 overflow-hidden scroll-mt-24">
+    <section id="testimonial" className="py-20 overflow-hidden scroll-mt-24">
+      <div className="flex flex-col items-center px-6">
+        <SectionTitle
+          eyebrow="Our Family"
+          title="The People of Ganga Valley"
+          sub="The teachers who guide with patience, and the children who make our school what it is."
+        />
+      </div>
+
       {/* TEACHERS */}
-      <h2 className="text-3xl font-bold text-center mb-10">
+      <h3 className="font-[font1] text-2xl font-semibold text-ink text-center mb-8">
         Our Caring Teachers
-      </h2>
+      </h3>
 
       <div
         className="overflow-hidden"
@@ -106,7 +104,7 @@ const Testimonial = () => {
           {teacherLoop.map((t, i) => (
             <div
               key={i}
-              className="bg-white rounded-2xl shadow-lg p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left w-[260px] sm:w-[500px]"
+              className="card-soft p-5 sm:p-6 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left w-[260px] sm:w-[480px]"
             >
               <img
                 src={t.img}
@@ -114,9 +112,15 @@ const Testimonial = () => {
                 className="w-full h-44 sm:w-32 sm:h-32 rounded-xl object-cover shrink-0"
               />
               <div className="mt-4 sm:mt-0 sm:ml-6">
-                <h3 className="text-xl font-semibold">{t.name}</h3>
-                <p className="text-indigo-600">{t.subject}</p>
-                <p className="text-gray-600 mt-2 text-sm sm:text-base">{t.desc}</p>
+                <h4 className="font-[font1] text-xl font-semibold text-ink">
+                  {t.name}
+                </h4>
+                <p className="font-[font2] font-bold text-river text-sm mt-1">
+                  {t.subject}
+                </p>
+                <p className="font-[font2] text-muted mt-2 text-sm sm:text-base leading-relaxed">
+                  {t.desc}
+                </p>
               </div>
             </div>
           ))}
@@ -124,9 +128,9 @@ const Testimonial = () => {
       </div>
 
       {/* STUDENTS */}
-      <h2 className="text-3xl font-bold text-center mt-20 mb-10">
+      <h3 className="font-[font1] text-2xl font-semibold text-ink text-center mt-16 mb-8">
         Our Happy Students
-      </h2>
+      </h3>
 
       <div
         className="overflow-hidden"
@@ -137,19 +141,16 @@ const Testimonial = () => {
       >
         <div ref={studentRef} className="flex gap-6 w-max px-6">
           {studentLoop.map((s, i) => (
-            <div
-              key={i}
-              className="bg-white rounded-2xl shadow-lg p-4 w-[240px] sm:w-[280px] text-center"
-            >
+            <div key={i} className="card-soft p-4 w-[240px] sm:w-[270px] text-center">
               <img
                 src={s.img}
                 alt={s.name}
                 className="w-full h-48 sm:h-56 rounded-xl object-cover"
               />
-              <h4 className="mt-4 font-semibold text-lg">{s.name}</h4>
-              <p className="text-indigo-600 font-bold text-xl">
-                {s.percent}
-              </p>
+              <h4 className="font-[font1] mt-4 font-semibold text-lg text-ink">
+                {s.name}
+              </h4>
+              <p className="font-[font2] text-river font-bold">{s.grade}</p>
             </div>
           ))}
         </div>

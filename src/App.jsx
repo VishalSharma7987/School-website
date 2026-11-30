@@ -12,11 +12,7 @@ function App() {
 
   return (
     <>
-      <div  className="relative min-h-screen overflow-x-hidden">
-          {/* 🌈 Global Background */}
-      <div className="fixed top-0 left-0 z-[-2] h-screen w-screen bg-white 
-        bg-[radial-gradient(100%_50%_at_50%_0%,rgba(0,163,255,0.13)_0,rgba(0,163,255,0)_50%,rgba(0,163,255,0)_100%)]">
-      </div>
+      <div  className="relative min-h-screen overflow-x-hidden bg-cream">
          {/* Toast global */}
          <Navbar/>
       <Toaster position="top-right" reverseOrder={false} />

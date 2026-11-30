@@ -1,64 +1,39 @@
-import React, { useEffect, useRef } from "react";
-import img1 from "../assets/img1.png";
-import img2 from "../assets/img2.png";
-import img3 from "../assets/img3.png";
-import img4 from "../assets/img4.png";
+import React from "react";
+import useReveal from "../hooks/useReveal";
+import SectionTitle from "../Component/SectionTitle";
+import { IMAGES } from "../assets/images";
 
 const Gallary = () => {
-  const galleryRef = useRef(null);
-
-  useEffect(() => {
-    const el = galleryRef.current;
-    el.style.opacity = 0;
-    el.style.transform = "translateY(40px)";
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          el.style.transition = "all 0.9s ease-out";
-          el.style.opacity = 1;
-          el.style.transform = "translateY(0)";
-        }
-      },
-      { threshold: 0.25 }
-    );
-
-    observer.observe(el);
-  }, []);
+  const ref = useReveal();
 
   return (
-    <section
-    id='gallery'
-      ref={galleryRef}
-      className="py-24 flex flex-col items-center px-6 scroll-mt-24"
-    >
-      {/* Heading */}
-      <h2 className="text-3xl md:text-4xl font-[font1] text-center mb-3">
-        Our Classrooms & Learning Environment
-      </h2>
+    <section id="gallery" ref={ref} className="px-6 py-20 scroll-mt-24 bg-sky-wash">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
+        <SectionTitle
+          eyebrow="Gallery"
+          title="Life at Ganga Valley"
+          sub="Our classrooms, our activities, and the everyday moments that make our school a warm place to grow."
+        />
 
-      <p className="text-base md:text-lg font-[font2] text-center max-w-3xl text-gray-700 mb-12">
-        Take a look at our classrooms, activities, and everyday school life —
-        a warm, joyful, and caring atmosphere where every child belongs.
-      </p>
-
-      {/* Gallery Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 w-full max-w-6xl">
-        {[img1, img2, img3, img4].map((img, index) => (
-          <div
-            key={index}
-            className="group relative rounded-3xl overflow-hidden bg-white/60 backdrop-blur-lg shadow-lg"
-          >
-            <img
-              src={img}
-              alt={`gallery-${index}`}
-              className="w-full h-[280px] object-cover transition-transform duration-700 group-hover:scale-110"
-            />
-
-            {/* Hover Overlay */}
-            <div className="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition duration-500" />
-          </div>
-        ))}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 w-full">
+          {IMAGES.gallery.map((item) => (
+            <figure
+              key={item.caption}
+              className="group relative rounded-2xl overflow-hidden shadow-md bg-white"
+            >
+              <img
+                src={item.src}
+                alt={item.caption}
+                className="w-full h-[240px] object-cover transition-transform duration-500 group-hover:scale-105"
+              />
+              <figcaption className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-5 pt-10 pb-4">
+                <span className="font-[font2] font-bold text-white text-sm tracking-wide">
+                  {item.caption}
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
       </div>
     </section>
   );

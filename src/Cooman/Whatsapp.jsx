@@ -18,7 +18,7 @@ const WhatsApp = () => {
       {/* Call Button */}
       <a
         href="tel:+919876543210"
-        className="group bg-blue-600 hover:bg-blue-700 text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110"
+        className="group bg-river hover:bg-river-deep text-white p-4 rounded-full shadow-2xl transition-all duration-300 hover:scale-110"
       >
         <PhoneCall size={26} />
       </a>

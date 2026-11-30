@@ -1,77 +1,65 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
+import { Eye, CheckCircle2 } from "lucide-react";
+import useReveal from "../hooks/useReveal";
+import SectionTitle from "../Component/SectionTitle";
 
 const missionPoints = [
-  "To provide quality primary education to every child in our community, regardless of economic background",
-  "To create a learning environment built on equality, where no child is treated differently because of their family’s means",
-  "To go beyond academics — teaching children to be responsible citizens who value life, kindness, and the environment",
-  "To instill compassion for animals and voiceless creatures as a core part of a child’s character, not an afterthought",
-  "To extend that same care beyond our classrooms — to the community dogs and animals who share our neighborhood",
-  "To nurture confident, capable, good human beings — not just good students",
+  "Provide quality primary education to every child in our community, regardless of economic background",
+  "Create a learning environment built on equality, where no child is treated differently because of their family’s means",
+  "Go beyond academics — teaching children to be responsible citizens who value life, kindness, and the environment",
+  "Instill compassion for animals and voiceless creatures as a core part of a child’s character, not an afterthought",
+  "Extend that same care beyond our classrooms — to the community dogs and animals who share our neighborhood",
+  "Nurture confident, capable, good human beings — not just good students",
 ];
 
 const VisionMission = () => {
-  const sectionRef = useRef(null);
-
-  useEffect(() => {
-    const section = sectionRef.current;
-    section.style.opacity = 0;
-    section.style.transform = "translateY(40px)";
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          section.style.transition = "all 0.8s ease-out";
-          section.style.opacity = 1;
-          section.style.transform = "translateY(0)";
-        }
-      },
-      { threshold: 0.2 }
-    );
-
-    observer.observe(section);
-  }, []);
+  const ref = useReveal();
 
   return (
-    <section
-      ref={sectionRef}
-      id="vision-mission"
-      className="flex items-center justify-center px-6 py-20 scroll-mt-24"
-    >
-      <div className="max-w-4xl bg-white/70 backdrop-blur-xl rounded-3xl shadow-xl p-10 md:p-14">
-        {/* Heading */}
-        <h2 className="text-4xl md:text-5xl font-[font1] font-bold text-gray-900 mb-6 text-center">
-          Vision &amp; Mission
-        </h2>
+    <section id="vision-mission" ref={ref} className="px-6 py-20 scroll-mt-24">
+      <div className="max-w-6xl mx-auto flex flex-col items-center">
+        <SectionTitle
+          eyebrow="Our Purpose"
+          title="Vision & Mission"
+          sub="What we believe in, and how we bring it to life every day."
+        />
 
-        {/* Divider */}
-        <div className="h-1 w-24 mx-auto bg-gradient-to-r from-blue-500 to-purple-500 rounded-full mb-8" />
+        <div className="grid md:grid-cols-5 gap-8 w-full">
+          {/* Vision */}
+          <div className="card-soft md:col-span-2 p-8 md:p-10 bg-river-deep border-none text-white flex flex-col">
+            <div className="h-12 w-12 rounded-xl bg-white/15 flex items-center justify-center">
+              <Eye size={24} />
+            </div>
+            <h3 className="font-[font1] text-2xl font-semibold mt-6">
+              Our Vision
+            </h3>
+            <p className="font-[font2] text-white/85 text-lg leading-relaxed mt-4">
+              To raise a generation of children who are not only well-educated,
+              but also kind, responsible, and compassionate — toward each other,
+              toward animals, and toward the world they will one day inherit.
+            </p>
+          </div>
 
-        {/* Vision */}
-        <h3 className="text-2xl md:text-3xl font-[font1] font-bold text-gray-900 mb-4 text-center">
-          Our Vision
-        </h3>
-        <p className="text-lg text-gray-700 font-[font2] leading-relaxed text-center mb-10">
-          To raise a generation of children who are not only well-educated, but
-          also{" "}
-          <span className="text-blue-600 font-semibold">
-            kind, responsible, and compassionate
-          </span>{" "}
-          — toward each other, toward animals, and toward the world they will
-          one day inherit.
-        </p>
-
-        {/* Mission */}
-        <h3 className="text-2xl md:text-3xl font-[font1] font-bold text-gray-900 mb-6 text-center">
-          Our Mission
-        </h3>
-        <ul className="space-y-4 text-lg text-gray-700 font-[font2] leading-relaxed text-left">
-          {missionPoints.map((point, index) => (
-            <li key={index} className="flex items-start gap-3">
-              <span className="mt-2 h-2.5 w-2.5 shrink-0 rounded-full bg-gradient-to-r from-blue-500 to-purple-500" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
+          {/* Mission */}
+          <div className="card-soft md:col-span-3 p-8 md:p-10">
+            <h3 className="font-[font1] text-2xl font-semibold text-ink">
+              Our Mission
+            </h3>
+            <ul className="mt-6 space-y-4">
+              {missionPoints.map((point) => (
+                <li key={point} className="flex items-start gap-3">
+                  <CheckCircle2
+                    size={22}
+                    className="text-leaf shrink-0 mt-0.5"
+                  />
+                  <span className="font-[font2] text-muted leading-relaxed">
+                    {point}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
   );
